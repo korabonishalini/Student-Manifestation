@@ -1,0 +1,16 @@
+#splash.html
+{% extends "base.html" %}
+{% block content %}
+<div class="splash">
+  <div class="splash-cloud">☁</div>
+  <h1>STUDENT<br/>MANIFESTATION</h1>
+  <p class="small">Preparing your path — redirecting...</p>
+</div>
+
+<script>
+  // redirect to login after 5 seconds
+  setTimeout(function() {
+    window.location.href = "{{ url_for('login') }}";
+  }, 5000);
+</script>
+{% endblock %}

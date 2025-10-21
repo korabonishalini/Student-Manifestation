@@ -1,0 +1,33 @@
+#goals.html
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h3>Your Goals</h3>
+  <form method="post" class="inline-form">
+    <input name="title" placeholder="Goal title" required />
+    <select name="type">
+      <option value="short">Short-term</option>
+      <option value="long">Long-term</option>
+    </select>
+    <input name="description" placeholder="Short description" />
+    <button class="btn" type="submit">Add</button>
+  </form>
+
+  <div class="list">
+    {% if goals %}
+      {% for g in goals %}
+        <div class="list-item">
+          <div><strong>{{ g['title'] }}</strong> <em>({{ g['type'] }})</em>
+            <div class="desc">{{ g['description'] }}</div>
+          </div>
+          <form method="post" action="{{ url_for('delete_goal', gid=g['id']) }}">
+            <button class="btn tiny" type="submit">Delete</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No goals yet. Add some to begin.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

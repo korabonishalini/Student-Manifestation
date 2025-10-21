@@ -1,0 +1,23 @@
+#careers.html
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h3>Career Streams</h3>
+  {% for title, groups in streams.items() %}
+    <h4>{{ title }}</h4>
+    <div class="career-grid">
+      {% for category, items in groups.items() %}
+        <div class="career-card">
+          <strong>{{ category }}</strong>
+          <ul>
+            {% for it in items %}
+              <li>{{ it }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <p class="small">This is a simplified flow-style listing. Expand as needed.</p>
+</div>
+{% endblock %}

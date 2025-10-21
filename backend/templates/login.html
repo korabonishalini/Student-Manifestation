@@ -1,0 +1,18 @@
+#Login.html
+{% extends "base.html" %}
+{% block content %}
+<div class="card auth-card">
+  <h2>Login</h2>
+  <form method="post">
+    <label>Username
+      <input name="username" required />
+    </label>
+    <label>Password
+      <input name="password" type="password" required />
+    </label>
+    <button type="submit" class="btn">Login</button>
+  </form>
+  <div class="or">or</div>
+  <a class="btn outline" href="{{ url_for('signup') }}">Signup</a>
+</div>
+{% endblock %}

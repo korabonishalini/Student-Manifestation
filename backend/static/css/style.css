@@ -1,0 +1,200 @@
+/* ================================
+   Student Manifestation - Blue & Gold Theme
+   Modern, smooth & responsive UI
+   ================================ */
+
+/* GENERAL */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f3f6fc;
+  color: #222;
+}
+
+/* TOP BAR */
+.topbar {
+  background: linear-gradient(90deg, #0052cc, #f5b800);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.profile-button a {
+  margin-left: 10px;
+  text-decoration: none;
+  background: #fff;
+  color: #0052cc;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.profile-button a:hover {
+  background: #f5b800;
+  color: #fff;
+}
+
+/* CONTAINER + CARDS */
+.container {
+  padding: 20px;
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 18px;
+}
+
+.auth-card {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 28px;
+  text-align: center;
+}
+
+/* INPUTS + LABELS */
+label {
+  display: block;
+  margin: 10px 0;
+  text-align: left;
+  font-weight: 500;
+  color: #333;
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border 0.3s;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border: 1px solid #0052cc;
+  outline: none;
+}
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-block;
+  background: linear-gradient(90deg, #0052cc, #007bff);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: linear-gradient(90deg, #f5b800, #ffce00);
+  color: #222;
+}
+.btn.outline {
+  background: transparent;
+  border: 2px solid #0052cc;
+  color: #0052cc;
+}
+.btn.outline:hover {
+  background: #0052cc;
+  color: #fff;
+}
+
+/* FLASH MESSAGES */
+.flashbox {
+  margin-bottom: 15px;
+}
+.flash {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.flash.error {
+  background: #ffecec;
+  color: #b40000;
+}
+.flash.success {
+  background: #e8fbe8;
+  color: #067d26;
+}
+
+/* DASHBOARD / GRID */
+.grid-3 {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.big-btn {
+  display: block;
+  padding: 30px;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #222;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  flex: 1;
+  min-width: 260px;
+  transition: 0.3s;
+}
+.big-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(90deg, #0052cc, #f5b800);
+  color: #fff;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 14px;
+  color: #777;
+  font-size: 13px;
+  margin-top: 30px;
+}
+
+/* AUTH PAGES (LOGIN / SIGNUP) */
+.auth-card h2 {
+  margin-bottom: 18px;
+  color: #0052cc;
+}
+
+.small {
+  color: #666;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .grid-3 {
+    flex-direction: column;
+  }
+  .big-btn {
+    width: 100%;
+  }
+}

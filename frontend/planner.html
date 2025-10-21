@@ -1,0 +1,35 @@
+#planner.html
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h3>Planner</h3>
+  <form method="post" style="margin-bottom:1rem;">
+    <input name="step_text" placeholder="Add step to your plan (e.g. 'Complete course X')" />
+    <input type="hidden" name="action" value="add_step" />
+    <button class="btn" type="submit">Add Step</button>
+  </form>
+
+  <ul class="planner-list">
+    {% for s in steps %}
+      <li>
+        <input type="checkbox" id="step-{{ s['id'] }}" {% if s['done'] %}checked{% endif %}
+               onchange="toggleStep({{ s['id'] }})">
+        <label for="step-{{ s['id'] }}">{{ s['step_text'] }}</label>
+      </li>
+    {% else %}
+      <p>No steps yet — add steps based on your goals.</p>
+    {% endfor %}
+  </ul>
+</div>
+
+<script>
+  function toggleStep(id) {
+    fetch('{{ url_for("planner_toggle", step_id=0) }}'.replace('0', id), {
+      method: 'POST',
+      headers: {'X-Requested-With': 'XMLHttpRequest'}
+    }).then(r => r.json()).then(res => {
+      if (!res.success) alert('Could not update step.');
+    });
+  }
+</script>
+{% endblock %}
